@@ -1,0 +1,604 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    /* để sử dụng font chữ có đơn vị rem*/
+}
+
+body {
+    font-size: 1.6rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-color: #0F1B4C;
+}
+
+
+/* Common */
+.content {
+    /* Nếu kích thước màn hình lớn hơn 1100px thì nó vẫn bằng 1100px*/
+    width: 1100px;
+    /* Nếu kích thước nhỏ hơn 1100px thì độ rộng sẽ bằng độ rộng của trình duyệt*/
+    max-width: calc(100% - 48px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.line-clamp {
+    /*Chuyển phần tử sang dạng flexbox cổ của WebKit – đây là yêu cầu bắt buộc để dùng -webkit-line-clamp*/
+    display: -webkit-box;
+    /* Số dòng hiển thị: Giới hạn nội dung chỉ hiển thị 2 dòng */
+    -webkit-line-clamp: var(--line-clamp, 2);
+    /*Thiết lập hướng box theo chiều dọc, để line-clamp biết rằng bạn muốn cắt theo chiều cao nội dung (dòng chữ)*/
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+.btn {
+    display: inline-block;
+    min-width: 98px;
+    border-radius: 12px;
+    background: var(--primary-color);
+    color: #FFF;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 500;
+    padding: 18px 16px;
+}
+
+/* ============ Header ============ */
+header {
+    background-color: #E6F0FF;
+    /* height: 100vh; */
+    min-height: 736px;
+    position: relative;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    padding-top: 38px;
+}
+
+.navbar ul {
+    display: flex;
+    margin-left: 50px;
+}
+
+.navbar .action {
+    margin-left: auto;
+}
+
+.navbar ul a {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #4F5361;
+    padding: 10px 14px;
+}
+
+.navbar .sign-in {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.navbar .sign-up {
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin-left: 18px;
+}
+
+.hero {
+    margin-top: 130px;
+}
+
+.hero .info {
+    max-width: 51%;
+}
+
+.hero .sub-tilte {
+    color: #687690;
+    font-size: 1.8rem;
+    font-weight: 500;
+    letter-spacing: 0.18px;
+}
+
+.hero .title {
+    margin-top: 8px;
+    color: #000336;
+    font-size: 6.4rem;
+    font-weight: 700;
+    line-height: 1.18;
+}
+
+.hero .desc {
+    margin-top: 30px;
+    color: #5A6473;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.77;
+}
+
+.hero-cta {
+    margin-top: 40px;
+    min-width: 170px;
+}
+
+.hero-img {
+    position: absolute;
+    bottom: 0;
+    right: calc((100vw - 1110px) / 2 - 100px);
+}
+
+/* ============ Client ============ */
+.client {
+    margin-top: 79px;
+    padding: 43px 0 64px;
+}
+
+.client .row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.client .desc {
+    color: #7D8589;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.client .row-desc {
+    margin-top: 23px;
+}
+
+.client .img {
+    margin-top: 97px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ============ Guide ============ */
+
+.guide {
+    margin-top: 40px;
+    padding: 79px 0;
+}
+
+.guide .sub-title {
+    position: relative;
+    color: #000339;
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.guide .sub-title::before {
+    content: "";
+    display: inline-block;
+    width: 41px;
+    height: 4px;
+    border-radius: 12px;
+    background: #000339;
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.guide .desc {
+    width: 459px;
+    margin: 20px auto 0;
+    color: #5A6473;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.875;
+}
+
+.list-guide {
+    margin-top: 70px;
+    display: flex;
+    justify-content: center;
+}
+
+.item-guide {
+    margin: 0px 70px;
+    text-align: center;
+}
+
+.item-guide .title {
+    margin-top: 26px;
+    color: #3B3C45;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.item-guide .link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #0689FF;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.item-guide .arrow {
+    margin-left: 8px;
+}
+
+.guide-cta {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.guide-cta .btn {
+    min-width: 170px;
+    color: #FFF;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+/* ============ Feature ============ */
+.feature {
+    margin-top: 41px;
+    padding: 110px 165px;
+    background: #F5FAFE;
+}
+
+
+
+.feature .sub-title {
+    color: #000339;
+    font-size: 3.5rem;
+    font-weight: 600;
+}
+
+.feature .row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.feature .desc {
+    color: #5A6473;
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+.feature .link {
+    display: flex;
+    align-items: center;
+}
+
+.feature .link span {
+    color: #0689FF;
+    text-align: right;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.feature .arrow-right {
+    margin-left: 8px;
+}
+
+.feature .list {
+    margin-top: 70px;
+    gap: 30px;
+    display: flex;
+}
+
+.feature .item {
+    flex: 1;
+    border-radius: 12px;
+    background-color: #FFF;
+}
+
+.feature .item .thumb {
+    width: 100%;
+    height: 227px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.feature .item .title a {
+    color: #000339;
+    font-size: 2.0rem;
+    font-weight: 600;
+    line-height: 1;
+    word-break: break-all;
+}
+
+.feature .item .desc {
+    --line-clamp: 3;
+    margin-top: 11px;
+    color: #A3A6AB;
+    font-size: 1.4rem;
+    font-weight: 500;
+    /* dùng để bẻ (ngắt) từ ở bất kỳ vị trí nào, kể cả giữa chữ, khi nội dung vượt quá chiều rộng phần tử. */
+    word-break: break-all;
+}
+
+.feature .item .body {
+    padding: 17px 22px 20px;
+}
+
+.feature .item .info {
+    margin-top: 21px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.feature .info .label {
+    color: #444;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.feature .info .icon {
+    margin-left: 23px;
+    margin-right: 8px;
+}
+
+.feature .info .icon:first-child {
+    margin-left: 0;
+}
+
+/* ============ Statistic ============ */
+.statistic {
+    margin-top: 75px;
+    padding: 50px 0;
+}
+
+.statistic .content {
+    width: 1017px;
+}
+
+.statistic .row {
+    display: flex;
+}
+
+
+.statistic .img-block,
+.statistic .info {
+    width: 50%;
+}
+
+.statistic .img-block {
+    position: relative;
+}
+
+
+.statistic .img-block .image {
+    display: block;
+    margin-left: auto;
+    width: 400px;
+    height: 460px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-left: 120px;
+}
+
+.statistic .info {
+    margin-left: 165px;
+    padding-top: 79px;
+}
+
+.statistic .info .title {
+    position: relative;
+    color: #000339;
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1.28517;
+    width: 269px;
+}
+
+.statistic .info .title::before {
+    position: absolute;
+    top: -10px;
+    content: "";
+    display: inline-block;
+    width: 41px;
+    height: 4px;
+    border-radius: 12px;
+    background: #000339;
+}
+
+.statistic .info .desc {
+    margin-top: 20px;
+    width: 309px;
+    color: #5A6473;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.875;
+}
+
+.statistic-trend {
+    position: absolute;
+    padding: 45px 22px 41px;
+    top: 0;
+    left: 0;
+    width: 239px;
+    border-radius: 0 0 12px 12px;
+    background: #FFFFFF;
+    box-shadow: 90px 85px 100px 0 rgba(0, 0, 0, 0.06);
+}
+
+.statistic-trend .row strong {
+    color: #000339;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.26px;
+}
+
+.statistic-trend .row .trend-icon {
+    margin-left: auto;
+}
+
+.statistic-trend .desc {
+    margin-top: 8px;
+    width: 194px;
+    color: #A7A7A7;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.statistic-trend .separate {
+    margin-top: 25.51px;
+    width: 100%;
+    height: 1.2px;
+    background: #E9E9E9;
+}
+
+.statistic-trend .avatar-block {
+    margin-top: 26px;
+    display: flex;
+    gap: 14px 16px;
+    flex-wrap: wrap;
+}
+
+.statistic-trend .avatar-group {
+    display: flex;
+}
+
+.statistic-trend .avatar {
+    width: 16.337px;
+    height: 16.337px;
+    margin-left: -3px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 4px 4px 16px 0 rgba(0, 0, 0, 0.10);
+}
+
+.statistic .row-quantity {
+    margin-top: 110px;
+    justify-content: space-between;
+}
+
+.statistic .row-quantity strong {
+    color: #000;
+    font-size: 6.4rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.statistic .row-quantity .desc {
+    margin-top: 24px;
+    color: #7B8087;
+    font-size: 1.8;
+    font-weight: 500;
+}
+
+/* ============ Subscribe ============ */
+.subscribe {
+    margin-top: 90px;
+}
+
+
+.subscribe .body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 39px;
+    height: 370px;
+    gap: 90px;
+    border-radius: 20px;
+    background: #063183;
+}
+
+.subscribe .sub-img {
+    position: absolute;
+    bottom: 0;
+    right: 221px;
+}
+
+.subscribe .info {
+    width: 671px;
+    padding: 80px;
+}
+
+.subscribe .info .title {
+    color: #FFF;
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.subscribe .info .desc {
+    margin-top: 15px;
+    color: #FFF;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.875;
+    opacity: 0.75;
+}
+
+.subscribe .info .btn {
+    margin-top: 20px;
+    min-width: 151px;
+    background: #FFF;
+    color: #002366;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+/* ============ Footer ============ */
+.footer {
+    margin: 55px 0 58px;
+}
+
+.footer .info-top {
+    padding-top: 50px;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.footer .info-top strong {
+    color: #1C1C1D;
+    font-family: Lato, sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.footer .info-top .list {
+    margin-top: 42px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px
+}
+
+.footer .info-top li,
+.desc {
+    color: #7A7A7E;
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+.footer .info-bottom {
+    margin-top: 81px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer .info-bottom .copy-right {
+    color: #C2C2C2;
+    font-size: 1.4rem;
+    font-weight: 400;
+}
